@@ -3,7 +3,7 @@
   "publisher": "zeile30",
   "displayName": "Zeile 30 Launchpad",
   "description": "Projekt-Hub mit Smart Resume, Arbeitsansichten, Zeile-30-Werkzeugen und interaktiver Berglandschaft.",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "license": "SEE LICENSE IN LICENSE",
   "engines": {
     "vscode": "^1.100.0"

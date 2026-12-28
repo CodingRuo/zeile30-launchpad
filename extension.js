@@ -99,6 +99,15 @@ exports.activate = async context => {
   let panel, timer, observer
   let pending = {}
   let translationTasks
+  let colors
+  const theme = installed('theme')
+  if (theme && parseInt(theme.packageJSON.version, 10) >= 2) {
+    theme.activate().then(api => {
+      colors = api
+      context.subscriptions.push(api.onDidChangeProject(render))
+      render()
+    }).catch(error => console.warn('Launchpad · Projektfarben nicht verfügbar', error.name))
+  }
 
   function describe(project) {
     if (!keys.has(project.path)) keys.set(project.path, keys.size + 1)
@@ -127,6 +136,7 @@ exports.activate = async context => {
     const entries = recent()
     panel.webview.postMessage({
       projects: entries.map(describe), icons, trusted: workspace.isTrusted, translationTasks,
+      color: colors && current && workspace.isTrusted ? colors.getProject() || {} : undefined,
       actions: available(Boolean(current || entries.length)).map(([id, title]) => ({ id, title, project: projectTools.includes(id) }))
     })
   }
@@ -262,6 +272,7 @@ exports.activate = async context => {
   async function receive(message) {
     const action = message?.action
     if (action === 'ready') return render()
+    if (action === 'color' && colors && current && workspace.isTrusted) return commands.executeCommand('zeile30.theme.project')
     if (action === 'clear') return clear()
     if (action === 'search') return search()
     const control = available(Boolean(current || message?.key)).find(([id]) => id === action)

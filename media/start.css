@@ -169,3 +169,10 @@ h3 { font-weight: 600; font-size: clamp(20px,2.4vw,27px); letter-spacing: -.025e
   #tools > button { gap: 6px }
   .heading select { max-width: 44% }
 }
+
+button.project-color { display: inline-flex; gap: 5px; align-items: center; padding: 3px 7px; color: var(--quiet); font: 11px/1.3 var(--mono); border: 1px solid var(--edge); border-radius: 5px; overflow-wrap: anywhere }
+button.project-color::before { content: ''; width: 7px; height: 7px; flex: none; background: currentColor; border-radius: 50% }
+button.project-color.tone-0 { color: var(--mint) }
+button.project-color.tone-1 { color: var(--vscode-editorWarning-foreground) }
+button.project-color.tone-2 { color: var(--red) }
+button.project-color:hover { border-color: currentColor }

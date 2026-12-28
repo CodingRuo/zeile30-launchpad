@@ -120,6 +120,11 @@ function summary(project) {
   const name = el('div', null, 'name')
   name.append(icon('project'), el('h3', project.name), tech(project))
   const meta = el('div', null, 'meta')
+  if (project.current && data.color) {
+    const color = button('color', 'Projektfarbe für diesen Arbeitsbereich wählen', 'theme', data.color.name || 'Projektfarbe')
+    color.className = 'project-color tone-' + data.color.index
+    meta.append(color)
+  }
   if (project.git) {
     const git = el('span', project.git.branch + ' · ' + project.git.changes + (project.git.changes === 1 ? ' Änderung' : ' Änderungen'))
     git.prepend(icon('git'))

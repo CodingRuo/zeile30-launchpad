@@ -6,6 +6,10 @@
 
 [Helle Darstellung](https://github.com/CodingRuo/zeile30-launchpad/blob/main/docs/kalkstein-2.png)
 
+## Projektfarbe
+
+Im aktuellen Projekt kannst du mit Zeile 30 Theme 2.0 die Projektfarbe des gesamten Arbeitsbereichs auswählen und zurücksetzen. Erst nach deiner Auswahl schreibt das Theme die Farben für Basalt und Kalkstein in die Workspace-Einstellungen. Die Markierung prüft keine Serververbindung.
+
 ## Öffnen
 
 Launchpad erscheint beim Start mit leerer Tab-Leiste. Bestehende Tabs bleiben im Vordergrund. **Zeile 30 · Launchpad öffnen** ist jederzeit über die Befehlspalette erreichbar. Falls VS Code seine eigene Willkommensseite startet, kannst du **Workbench › Startup Editor** auf **none** setzen.
