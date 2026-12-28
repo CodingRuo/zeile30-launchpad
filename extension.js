@@ -1,7 +1,7 @@
 const { randomBytes } = require('node:crypto')
 const path = require('node:path')
 const { isDeepStrictEqual } = require('node:util')
-const { commands, extensions, FileType, Uri, ViewColumn, window, workspace } = require('vscode')
+const { ColorThemeKind, commands, extensions, FileType, Uri, ViewColumn, window, workspace } = require('vscode')
 
 const { currentProject, projects, save, protectedEntry, observe } = require('./projects')
 const { capture, reveal, restore } = require('./views')
@@ -115,8 +115,13 @@ exports.activate = async context => {
     if (!panel?.visible) return
     const icons = {}
     if (iconRoot) {
-      for (const [name, id] of Object.entries({ TypeScript: 'ts', JavaScript: 'js', Docker: 'docker', Vue: 'vue', Python: 'py' })) {
-        icons[name] = panel.webview.asWebviewUri(Uri.joinPath(iconRoot, id + '.svg')).toString()
+      const files = { TypeScript: 'ts', JavaScript: 'js', Docker: 'docker', Vue: 'vue', Python: 'py' }
+      const modern = parseInt(iconsExtension.packageJSON.version, 10) >= 2
+      if (modern) Object.assign(files, { Angular: 'angular', React: 'react', PHP: 'php' })
+      const light = [ColorThemeKind.Light, ColorThemeKind.HighContrastLight].includes(window.activeColorTheme.kind)
+      const folder = modern && light ? Uri.joinPath(iconRoot, 'light') : iconRoot
+      for (const [name, id] of Object.entries(files)) {
+        icons[name] = panel.webview.asWebviewUri(Uri.joinPath(folder, id + '.svg')).toString()
       }
     }
     const entries = recent()
@@ -311,6 +316,7 @@ exports.activate = async context => {
     if (panel) return panel.reveal()
     panel = window.createWebviewPanel('zeile30.launchpad', 'Zeile 30 · Launchpad', ViewColumn.Active,
       { enableScripts: true, localResourceRoots: iconRoot ? [media, iconRoot] : [media] })
+    panel.iconPath = { light: Uri.joinPath(media, 'launchpad-light.svg'), dark: Uri.joinPath(media, 'launchpad.svg') }
     panel.onDidDispose(() => { panel = undefined })
     panel.onDidChangeViewState(() => { render(); tasks().catch(report) })
     panel.webview.onDidReceiveMessage(message => receive(message).catch(report))
@@ -325,6 +331,7 @@ exports.activate = async context => {
     workspace.onDidChangeConfiguration(event => {
       if (event.affectsConfiguration('workbench.reduceMotion')) render()
     }),
+    window.onDidChangeActiveColorTheme(render),
     window.onDidChangeWindowState(state => state.focused ? render() : flush().catch(report)),
     { dispose: () => { clearTimeout(timer); panel?.dispose() } }
   )

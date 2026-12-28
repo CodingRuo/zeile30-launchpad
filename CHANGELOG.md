@@ -1,5 +1,9 @@
 # Zeile 30 Launchpad
 
+## 2.2.0
+
+- Projekte und Werkzeuge verwenden die Symbole aus Zeile 30 Icons 2.0. Mit installiertem Icon-Paket wechseln die Technologiesymbole automatisch zwischen hell und dunkel. Angular, React und PHP erhalten eigene Grafiken.
+
 ## 2.1.0
 
 - Öffnet AI Assist und zeigt Lücken und offene Vorschläge im aktuellen Projekt.
