@@ -1,67 +1,169 @@
 * { box-sizing: border-box }
+[hidden] { display: none !important }
 body {
-  --heat: #ff8757;
-  --quiet: #bbb4ae;
-  --edge: #ffffff20;
+  --heat: #ff9163;
+  --wire: #ff733a;
+  --quiet: #b7b0aa;
+  --edge: #ffebdb29;
+  --line: #dfab7e10;
+  --ice: #8ed3f2;
+  --mint: #78dbac;
+  --red: #ff797b;
+  --card: #181715;
+  --sky: #110f0d;
   --mono: var(--vscode-editor-font-family), monospace;
   color: var(--vscode-foreground);
-  padding: 0 clamp(16px,5vw,76px);
-  margin: 0;
   font: var(--vscode-font-size) var(--vscode-font-family);
+  margin: 0;
+  padding: clamp(14px, 3.4vw, 46px);
 }
-body.vscode-light, body.vscode-high-contrast-light { --heat: #a13511; --quiet: #55514c; --edge: #35281930 }
-main { max-width: 840px; margin: clamp(24px,11vh,125px) auto 48px }
+body.vscode-light, body.vscode-high-contrast-light {
+  --heat: #a13511;
+  --wire: #c04915;
+  --quiet: #58514d;
+  --edge: #34220f38;
+  --line: #ac511015;
+  --ice: #105788;
+  --mint: #00684b;
+  --red: #b51a37;
+  --card: #fffdfa;
+  --sky: #fcf7f0;
+}
+main { max-width: 1070px; margin: 0 auto }
+button, input, select {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  margin: 0;
+  background: transparent;
+  min-width: 0;
+}
+button, select { cursor: pointer; border-radius: 5px }
+button, nav, #shortcuts, label, .heading, .name, .meta, .meta span, .destination, .buttons, .tech, .project, .saved, .utilities {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+button { padding: 6px; min-height: 28px; text-align: left; justify-content: center }
+button:hover, select:hover { background: #fa692213; color: var(--heat) }
+button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--vscode-focusBorder); outline-offset: -1px }
+button:disabled { opacity: .6; cursor: default }
+button svg, label svg, .meta svg, .destination svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 header {
-  background-color: #100e0d;
-  background-image: linear-gradient(#efa06c12 1px, transparent 1px), linear-gradient(90deg,#efa06c12 1px,transparent 1px),radial-gradient(ellipse at 75% 65%,#ff4e001a,transparent 56%);
-  background-size: 32px 32px,32px 32px,100% 100%;
-  border: 1px solid #ff7b403b;
-  border-radius: 12px;
+  background-color: var(--sky);
+  background-image: radial-gradient(circle,var(--edge) .9px, transparent 1px),
+    linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px),
+    radial-gradient(ellipse at 68% 64%,#ff651522, transparent 54%);
+  background-size: 56px 56px,28px 28px,28px 28px,100% 100%;
+  background-position: .5px .5px,0 0,0 0,center;
+  height: clamp(145px,18vw,208px);
+  border: 1px solid var(--edge);
+  border-radius: 10px 10px 0 0;
   position: relative;
-  height: clamp(160px,24vw,226px);
-  isolation: isolate;
   overflow: hidden;
   display: flex;
   align-items: center;
 }
-header svg { width: 100%; height: 100%; position: absolute; inset: 0; z-index: -1; stroke: #ff753a; fill: none; stroke-linejoin: round }
-#terrain { stroke-width: .8; opacity: .43 }
-#ridge { stroke-width: 1.6 }
-.light { stroke: #fff3cc; stroke-width: 2; stroke-dasharray: 52 1100; filter: drop-shadow(0 0 4px #ff5f1a); animation: run 6.4s linear infinite }
-.peak { fill: #fff9d8; filter: drop-shadow(0 0 9px #ff5500) }
-.brand { padding-left: 6%; animation: appear .7s ease-out }
-img { width: clamp(130px,24vw,225px); display: block }
-h1 { margin: 16px 0 0 3px; color: #ffb393; font: 500 12px var(--mono); letter-spacing: .32em; text-transform: uppercase }
-.columns { margin-top: 36px; display: grid; grid-template-columns: minmax(200px, 1fr) minmax(0,1.55fr); gap: 7% }
-h2 { text-transform: uppercase; margin: 0; font: 600 11px/30px var(--mono); letter-spacing: .14em; color: var(--heat) }
-.heading { display: flex; justify-content: space-between; align-items: center }
-button {
-  background: transparent;
-  cursor: pointer;
-  font: inherit;
-  color: var(--vscode-foreground);
-  text-align: left;
-  border: 0;
-  padding: 0;
+#landscape { position: absolute; inset: 0; mask-image: linear-gradient(90deg,transparent 4%,black 40%) }
+#landscape svg { width: 100%; height: 100%; display: block; --signal: var(--wire) }
+#landscape [data-signal=success] { --signal: var(--mint) }
+#landscape [data-signal=failure] { --signal: var(--red) }
+.mesh { fill: none; stroke: var(--wire); stroke-linejoin: round; stroke-width: .8 }
+.grid { opacity: .23 }
+.ridge { stroke-width: 1.75 }
+.station { fill: var(--wire) }
+.marker, .trail { stroke: var(--signal); stroke-width: 1.35 }
+.trail { stroke-width: 2.4; stroke: color-mix(in srgb,var(--signal),white 60%) }
+.lamp { fill: #fffbe6; stroke: var(--signal); stroke-width: 1.4; filter: drop-shadow(0 0 4px var(--signal)) }
+.halo { stroke: none; fill: var(--signal); opacity: .44 }
+.brand { z-index: 1; pointer-events: none; padding: 0 0 10px 5.2%; width: 29% }
+.brand img { width: 100%; display: block }
+.vscode-light .brand img, .vscode-high-contrast-light .brand img { filter: brightness(.42) }
+h1 { margin: 15px 0 0 2px; color: var(--heat); font: 500 clamp(10px,1.25vw,14px) var(--mono); letter-spacing: .31em; text-transform: uppercase }
+#pause { position: absolute; right: 12px; top: 12px; font: 14px var(--mono); width: 29px; color: var(--heat); border: 1px solid var(--edge) }
+nav { background: var(--card); padding: 8px 14px; border: 1px solid var(--edge); border-top: 0; border-radius: 0 0 10px 10px }
+#find { flex: 1; min-width: 0 }
+#find svg, #shortcuts svg { color: var(--heat) }
+input { width: 100%; padding: 6px 3px }
+input::placeholder { color: var(--quiet) }
+#quick { font: 11px var(--mono); white-space: pre; color: var(--quiet); border: 1px solid var(--edge); padding: 3px 7px; min-height: 23px }
+#shortcuts { border-left: 1px solid var(--edge); padding-left: 12px; margin-left: 10px; gap: 6px; font-size: 12px }
+#home { display: grid; grid-template-columns: minmax(0,1.24fr) minmax(0,1fr); gap: clamp(24px,5vw,62px) }
+section, #results { margin-top: 28px }
+.heading { justify-content: space-between; min-height: 32px; border-bottom: 1px solid var(--edge); padding-bottom: 6px }
+h2 { text-transform: uppercase; margin: 0; font: 600 11px/1.5 var(--mono); letter-spacing: .15em; color: var(--heat) }
+.heading button, .heading select, #history button { padding: 2px 6px; min-height: 23px; font-size: 12px; color: var(--quiet); max-width: 48% }
+.heading button:hover, #history button:hover { color: var(--heat) }
+select { background: var(--vscode-editor-background) }
+small { font: 11px/1.5 var(--mono); color: var(--quiet) }
+p { color: var(--quiet); line-height: 1.55 }
+h3 { font-weight: 600; font-size: clamp(20px,2.4vw,27px); letter-spacing: -.025em; margin: 0; overflow-wrap: anywhere }
+.name { margin: 14px 0 8px; gap: 14px; flex-wrap: wrap }
+.tech { gap: 5px; flex-wrap: wrap }
+.tech img { width: 17px; height: 17px }
+.tech b { font: 600 11px var(--mono); color: var(--ice); border: 1px solid var(--edge); padding: 1px 3px; border-radius: 3px }
+.tech .Angular { color: var(--red) }
+.tech .Vue { color: var(--mint) }
+.meta { flex-wrap: wrap; font: 11px/1.6 var(--mono); gap: 6px 18px; color: var(--quiet) }
+.meta span { gap: 5px; overflow-wrap: anywhere }
+.meta svg { width: 14px; height: 14px }
+.success { color: var(--mint) }
+.failure { color: var(--red) }
+.destination { margin: 14px 0 4px; font: 12px/1.45 var(--mono); color: var(--ice); overflow-wrap: anywhere }
+[data-action=note] { margin-left: -5px; color: var(--quiet); overflow-wrap: anywhere; line-height: 1.45 }
+.buttons { margin-top: 13px; flex-wrap: wrap }
+.buttons button, #resume > [data-action=folder] { padding: 8px 13px; border: 1px solid var(--edge); font-weight: 500 }
+.buttons .primary { color: var(--heat); background: #fb612017; border-color: color-mix(in srgb,var(--heat) 55%,transparent) }
+.primary svg { width: 15px; fill: currentColor }
+.buttons button:hover { border-color: var(--heat); background: #fb612026 }
+.project, .saved { border-bottom: 1px solid var(--edge); padding: 4px 0; gap: 1px }
+.project:has([data-action=select][aria-pressed=true]) { background: linear-gradient(90deg,#ff723314,transparent); box-shadow: -2px 0 var(--wire) }
+.project button, .saved button { color: var(--quiet) }
+.project button:hover, .saved button:hover, .project button[aria-pressed=true] { color: var(--heat) }
+.project [data-action=select], .saved [data-action=preset] { flex: 1; justify-content: flex-start; color: inherit; gap: 5px; padding: 5px 3px }
+[data-action=select] div { flex: 1; min-width: 0 }
+[data-action=select] strong, [data-action=select] small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.project .tech { max-width: 43% }
+.project button svg { width: 15px }
+#history { display: flex; justify-content: flex-end; margin-top: 6px }
+#tools > button, #results button { padding: 11px 6px; width: 100%; gap: 12px; justify-content: flex-start; border-bottom: 1px solid var(--edge); border-radius: 0 }
+#tools > button svg:first-child, .saved button:first-child svg, #results button svg { color: var(--heat); width: 19px; height: 19px }
+#tools > button svg:last-child { color: var(--quiet); width: 13px; height: 13px }
+#tools small, .saved small, #results small { margin-left: auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+#tools span { flex-shrink: 0 }
+.utilities { margin-top: 10px; justify-content: space-between; gap: 0; color: var(--quiet); font-size: 12px; flex-wrap: wrap }
+.templates { display: grid; grid-template-columns: 1fr 1fr; gap: 8px }
+.templates button { background: var(--card); border: 1px solid var(--edge); align-items: flex-start; flex-direction: column; padding: 10px 12px; gap: 4px }
+.templates button:hover { border-color: var(--heat) }
+.saved span, #results span { overflow-wrap: anywhere }
+@media (max-width: 930px) {
+  #shortcuts span { display: none }
+  #tools > button { gap: 7px }
 }
-button[hidden] { display: none }
-button:hover { color: var(--heat) }
-button:focus-visible { outline: 1px solid var(--vscode-focusBorder); outline-offset: -1px }
-nav, #projects { border-top: 1px solid var(--edge); padding-top: 10px; margin-top: 6px }
-nav button { width: 100%; display: flex; align-items: center; gap: 14px; padding: 11px 2px }
-nav svg { width: 19px; height: 19px; stroke: var(--heat); fill: none; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round }
-.heading button, small { color: var(--quiet); font-size: 12px }
-.heading button:hover { color: var(--heat); text-decoration: underline }
-#projects { color: var(--quiet); line-height: 1.65 }
-#projects button { width: 100%; display: grid; padding: 9px 0; grid-template-columns: minmax(0,1fr) 22px; border-bottom: 1px solid var(--edge) }
-#projects button::after { content: '↗'; grid-area: 1/2/3/3; align-self: center; text-align: center; color: var(--heat); font-size: 16px }
-strong, small { text-overflow: ellipsis; white-space: nowrap; overflow: hidden }
-small { font: 11px/1.7 var(--mono); text-align: left }
-@keyframes run { to { stroke-dashoffset: -1152 } }
-@keyframes appear { from { opacity: 0; transform: translateY(9px) } }
-@media (max-width: 675px) {
-  .columns { grid-template-columns: minmax(0,1fr); gap: 24px }
-  header::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg,#100e0df7,transparent) }
+@media (max-width: 765px) {
+  #home { display: block }
+  .brand { width: 37% }
+  #landscape { mask-image: linear-gradient(90deg,transparent 18%,black 52%) }
+  #tools > button { gap: 12px }
 }
-@media (prefers-reduced-motion: reduce) { .brand,.light { animation: none } }
-.vscode-reduce-motion .brand,.vscode-reduce-motion .light { animation: none }
+@media (max-width: 500px) {
+  #quick, .project .tech { display: none }
+  #shortcuts { margin: 0; padding: 0 0 0 3px; gap: 0 }
+  nav { padding: 6px 7px }
+  .brand { width: 47% }
+  #landscape { mask-image: linear-gradient(90deg,transparent 28%,black 62%) }
+  h1 { margin-top: 9px; letter-spacing: .2em }
+  .heading, .saved button { flex-wrap: wrap }
+  #tools > button svg:last-child { display: none }
+  #tools > button { gap: 6px }
+  .heading select { max-width: 44% }
+}

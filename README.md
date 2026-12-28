@@ -1,23 +1,43 @@
 # Zeile 30 Launchpad
 
-Ein Startbildschirm mit animiertem Zeile-30-Logo, einem leuchtenden Bergprofil und deinen letzten acht lokalen Projekten.
+Öffne dein Projekt an der letzten Cursorposition, wechsle zwischen Arbeitsansichten und behalte Git, Probleme und das letzte Prüfergebnis im Blick.
 
-![Launchpad im dunklen Editor](docs/preview.png)
+![Launchpad 2.0 mit Projekt-Hub, Smart Resume und Command Center](docs/basalt-2.png)
 
-[Helle Darstellung](https://github.com/CodingRuo/zeile30-launchpad/blob/main/docs/kalkstein.png)
+[Helle Darstellung](https://github.com/CodingRuo/zeile30-launchpad/blob/main/docs/kalkstein-2.png)
 
 ## Öffnen
 
-Die Startseite erscheint beim Start mit leerer Tab-Leiste. Bestehende Tabs bleiben im Vordergrund. Über **Zeile 30 · Launchpad öffnen** ist sie jederzeit erreichbar. Falls VS Code seine eigene Willkommensseite startet, kannst du in den Einstellungen **Workbench › Startup Editor** auf **none** setzen.
+Launchpad erscheint beim Start mit leerer Tab-Leiste. Bestehende Tabs bleiben im Vordergrund. **Zeile 30 · Launchpad öffnen** ist jederzeit über die Befehlspalette erreichbar. Falls VS Code seine eigene Willkommensseite startet, kannst du **Workbench › Startup Editor** auf **none** setzen.
 
-- **Ordner öffnen** und **Neue Datei** starten die entsprechenden VS-Code-Aktionen.
-- **Zuletzt geöffnet** zeigt den vollständigen Verlauf von VS Code, auch für Projekte vor der Installation.
-- Unter **Projekte** öffnet ein Klick den lokalen Ordner oder Arbeitsbereich in einem neuen Fenster.
-- Bei installiertem [Mission Control](https://github.com/CodingRuo/zeile30-mission-control) gelangst du direkt zur Seitenleiste.
+Mit **⌘K, dann ⇧L** auf dem Mac oder **Strg+K, dann Umschalt+L** auf Windows und Linux suchst du aus dem Editor heraus nach Projekten, Gruppen, Technologien, Ansichten und Aktionen. Im Launchpad filtert das Suchfeld direkt. Eingabe öffnet den ersten Treffer.
+
+## Weiterarbeiten
+
+- **Smart Resume** öffnet die zuletzt aktive Projektdatei und stellt die Cursorposition wieder her. Fehlt die Datei, öffnet sich die Dateisuche. Über den Stift kannst du eine lokale Notiz hinterlegen.
+- Im **Projekt-Hub** wählst du ein Projekt aus. Der Pin hält es in der Liste, das Etikett vergibt eine Gruppe. Die Pfeile öffnen das Projekt im aktuellen oder in einem neuen Fenster. Die Uhr zeigt den vollständigen VS-Code-Verlauf.
+- Das **Bergprofil** folgt der Auswahl. Grün steht für eine erfolgreiche Prüfung, Rot für einen Fehler und Orange für den neutralen Zustand. Die Pause gilt für diesen Tab. Launchpad folgt dem Farbmodus und respektiert reduzierte Bewegung.
+- **Arbeitsansichten** verbinden ausgewählte offene Textdateien und ihre Editorgruppen mit Werkzeugen. Wähle im aktuellen Projekt **Speichern**, markiere die gewünschten Tabs und vergib einen Namen. Beim Wiederherstellen bleiben andere Tabs geöffnet. Fehlende Dateien werden gemeldet.
+- Im **Command Center** öffnest du die Werkzeuge zum ausgewählten Projekt. Für ein anderes Projekt startet ein neues Fenster. Die Prüfungsauswahl in Pulse ist ein separater Schritt vor dem Start.
+
+| Arbeitsansicht | Werkzeuge |
+| --- | --- |
+| Frontend | Integriertes Terminal |
+| Backend | Mission Control |
+| Debugging | Circuit-Seitenleiste und Pulse-Dashboard |
+| Review | Quellcodeverwaltung, erster verfügbarer Git-Diff und Probleme |
+
+## Integrationen
+
+Alle Erweiterungen sind optional. [Pulse](https://github.com/CodingRuo/zeile30-pulse) und [Circuit](https://github.com/CodingRuo/zeile30-circuit) liefern ab Version 2.1 das letzte Prüfergebnis und den Rücksprung zur zuletzt untersuchten benannten Funktion. [Mission Control](https://github.com/CodingRuo/zeile30-mission-control) öffnet die Projektsteuerung. [Language Radar](https://github.com/CodingRuo/zeile30-language-radar) zeigt Übersetzungshinweise. Die Lichtspuren des [Themes](https://github.com/CodingRuo/zeile30-theme) lassen sich getrennt vom Bergprofil umschalten. Installierte [Zeile 30 Icons](https://github.com/CodingRuo/zeile30-icons) ergänzen die Projektsymbole.
 
 ## Verlauf und Datenschutz
 
-Launchpad speichert ab der Installation maximal acht lokale Ordner- oder Workspace-Pfade im Erweiterungsspeicher deines VS-Code-Profils. Bei einem gespeicherten Arbeitsbereich zählt die Workspace-Datei als ein Eintrag. Keine Telemetrie, keine Synchronisierung durch Launchpad. **Verlauf leeren** entfernt nach Rückfrage nur diese Liste. Die Projekte und die native Liste bleiben erhalten. Ein neu geöffnetes Projekt wird wieder eingetragen.
+Launchpad übernimmt den Verlauf aus Version 1 und behält die acht zuletzt benutzten lokalen Projekte zusätzlich zu allen Favoriten und Projekten mit Notiz oder eigener Arbeitsansicht. Eine gespeicherte Workspace-Datei zählt als ein Projekt. **Verlauf leeren** entfernt nach Rückfrage die ungeschützten Einträge. Das Kreuz entfernt nach Bestätigung auch einen einzelnen geschützten Eintrag mitsamt Notiz und Ansichten. Projektdateien und der native VS-Code-Verlauf bleiben dabei erhalten.
+
+Der lokale Erweiterungsspeicher im VS-Code-Profil enthält Projekt- und Dateipfade, Cursorpositionen, Zeitstempel, Git-Zweig und Änderungszahl, Diagnosezahlen, Technologiemerkmale, Prüfergebnis, Funktionsname und Position sowie eigene Gruppen, Pins, Notizen und Ansichten. Ein Fensterwechsel verwendet einen einmaligen Öffnungsauftrag, der nach einer Minute verfällt. Launchpad speichert keine Dateiinhalte oder Terminalausgaben und synchronisiert den Verlauf nicht. Keine Telemetrie.
+
+Nur vertrauenswürdige lokale Arbeitsbereiche werden erfasst. Die Technologieerkennung prüft die Wurzelverzeichnisse und kleine package.json-Dateien. Angaben für andere Projekte sind der zuletzt gespeicherte Stand. Die Fehlerzahl bezieht sich auf die aktuell von VS Code gemeldeten Diagnosen. Launchpad startet keine Projektaufgaben.
 
 ## Lokal bauen
 

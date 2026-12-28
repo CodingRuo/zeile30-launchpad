@@ -2,8 +2,8 @@
   "name": "zeile30-launchpad",
   "publisher": "zeile30",
   "displayName": "Zeile 30 Launchpad",
-  "description": "Startseite mit animiertem Zeile-30-Logo, Projektverlauf und Schnellzugriff auf Dateien und Ordner.",
-  "version": "1.0.0",
+  "description": "Projekt-Hub mit Smart Resume, Arbeitsansichten, Zeile-30-Werkzeugen und interaktiver Berglandschaft.",
+  "version": "2.0.0",
   "license": "SEE LICENSE IN LICENSE",
   "engines": {
     "vscode": "^1.100.0"
@@ -61,6 +61,18 @@
         "command": "zeile30.launchpad.clear",
         "category": "Zeile 30",
         "title": "Launchpad-Verlauf leeren"
+      },
+      {
+        "command": "zeile30.launchpad.search",
+        "category": "Zeile 30",
+        "title": "Launchpad-Schnellsuche"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "zeile30.launchpad.search",
+        "key": "ctrl+k shift+l",
+        "mac": "cmd+k shift+l"
       }
     ]
   }
