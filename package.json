@@ -1,0 +1,67 @@
+{
+  "name": "zeile30-launchpad",
+  "publisher": "zeile30",
+  "displayName": "Zeile 30 Launchpad",
+  "description": "Startseite mit animiertem Zeile-30-Logo, Projektverlauf und Schnellzugriff auf Dateien und Ordner.",
+  "version": "1.0.0",
+  "license": "SEE LICENSE IN LICENSE",
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "zeile30",
+    "zeile 30",
+    "start",
+    "welcome",
+    "projects",
+    "workspaces",
+    "recent",
+    "dashboard",
+    "launcher"
+  ],
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#100f0e",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/CodingRuo/zeile30-launchpad.git"
+  },
+  "homepage": "https://github.com/CodingRuo/zeile30-launchpad#readme",
+  "bugs": {
+    "url": "https://github.com/CodingRuo/zeile30-launchpad/issues"
+  },
+  "main": "./extension.js",
+  "extensionKind": [
+    "ui"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": {
+      "supported": true
+    }
+  },
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "zeile30.launchpad.open",
+        "category": "Zeile 30",
+        "title": "Launchpad öffnen"
+      },
+      {
+        "command": "zeile30.launchpad.clear",
+        "category": "Zeile 30",
+        "title": "Launchpad-Verlauf leeren"
+      }
+    ]
+  }
+}

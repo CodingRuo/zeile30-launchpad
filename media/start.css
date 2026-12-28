@@ -1,0 +1,67 @@
+* { box-sizing: border-box }
+body {
+  --heat: #ff8757;
+  --quiet: #bbb4ae;
+  --edge: #ffffff20;
+  --mono: var(--vscode-editor-font-family), monospace;
+  color: var(--vscode-foreground);
+  padding: 0 clamp(16px,5vw,76px);
+  margin: 0;
+  font: var(--vscode-font-size) var(--vscode-font-family);
+}
+body.vscode-light, body.vscode-high-contrast-light { --heat: #a13511; --quiet: #55514c; --edge: #35281930 }
+main { max-width: 840px; margin: clamp(24px,11vh,125px) auto 48px }
+header {
+  background-color: #100e0d;
+  background-image: linear-gradient(#efa06c12 1px, transparent 1px), linear-gradient(90deg,#efa06c12 1px,transparent 1px),radial-gradient(ellipse at 75% 65%,#ff4e001a,transparent 56%);
+  background-size: 32px 32px,32px 32px,100% 100%;
+  border: 1px solid #ff7b403b;
+  border-radius: 12px;
+  position: relative;
+  height: clamp(160px,24vw,226px);
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+header svg { width: 100%; height: 100%; position: absolute; inset: 0; z-index: -1; stroke: #ff753a; fill: none; stroke-linejoin: round }
+#terrain { stroke-width: .8; opacity: .43 }
+#ridge { stroke-width: 1.6 }
+.light { stroke: #fff3cc; stroke-width: 2; stroke-dasharray: 52 1100; filter: drop-shadow(0 0 4px #ff5f1a); animation: run 6.4s linear infinite }
+.peak { fill: #fff9d8; filter: drop-shadow(0 0 9px #ff5500) }
+.brand { padding-left: 6%; animation: appear .7s ease-out }
+img { width: clamp(130px,24vw,225px); display: block }
+h1 { margin: 16px 0 0 3px; color: #ffb393; font: 500 12px var(--mono); letter-spacing: .32em; text-transform: uppercase }
+.columns { margin-top: 36px; display: grid; grid-template-columns: minmax(200px, 1fr) minmax(0,1.55fr); gap: 7% }
+h2 { text-transform: uppercase; margin: 0; font: 600 11px/30px var(--mono); letter-spacing: .14em; color: var(--heat) }
+.heading { display: flex; justify-content: space-between; align-items: center }
+button {
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  color: var(--vscode-foreground);
+  text-align: left;
+  border: 0;
+  padding: 0;
+}
+button[hidden] { display: none }
+button:hover { color: var(--heat) }
+button:focus-visible { outline: 1px solid var(--vscode-focusBorder); outline-offset: -1px }
+nav, #projects { border-top: 1px solid var(--edge); padding-top: 10px; margin-top: 6px }
+nav button { width: 100%; display: flex; align-items: center; gap: 14px; padding: 11px 2px }
+nav svg { width: 19px; height: 19px; stroke: var(--heat); fill: none; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round }
+.heading button, small { color: var(--quiet); font-size: 12px }
+.heading button:hover { color: var(--heat); text-decoration: underline }
+#projects { color: var(--quiet); line-height: 1.65 }
+#projects button { width: 100%; display: grid; padding: 9px 0; grid-template-columns: minmax(0,1fr) 22px; border-bottom: 1px solid var(--edge) }
+#projects button::after { content: '↗'; grid-area: 1/2/3/3; align-self: center; text-align: center; color: var(--heat); font-size: 16px }
+strong, small { text-overflow: ellipsis; white-space: nowrap; overflow: hidden }
+small { font: 11px/1.7 var(--mono); text-align: left }
+@keyframes run { to { stroke-dashoffset: -1152 } }
+@keyframes appear { from { opacity: 0; transform: translateY(9px) } }
+@media (max-width: 675px) {
+  .columns { grid-template-columns: minmax(0,1fr); gap: 24px }
+  header::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg,#100e0df7,transparent) }
+}
+@media (prefers-reduced-motion: reduce) { .brand,.light { animation: none } }
+.vscode-reduce-motion .brand,.vscode-reduce-motion .light { animation: none }
