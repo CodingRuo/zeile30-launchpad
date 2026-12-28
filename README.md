@@ -39,6 +39,8 @@ Der lokale Erweiterungsspeicher im VS-Code-Profil enthält Projekt- und Dateipfa
 
 Nur vertrauenswürdige lokale Arbeitsbereiche werden erfasst. Die Technologieerkennung prüft die Wurzelverzeichnisse und kleine package.json-Dateien. Angaben für andere Projekte sind der zuletzt gespeicherte Stand. Die Fehlerzahl bezieht sich auf die aktuell von VS Code gemeldeten Diagnosen. Launchpad startet keine Projektaufgaben.
 
+Mit **Language Radar 2.1** zeigt **AI Assist** beim Öffnen die Zahl der Lücken und der offenen Vorschläge im aktiven Arbeitsbereich. Ein Klick öffnet die Übersetzungsaufgaben. Modellanfragen starten erst nach Bestätigung in Radar.
+
 ## Lokal bauen
 
 Das Paket benötigt keine Laufzeitabhängigkeiten. Für ein eigenes VSIX mit dem [offiziellen Packwerkzeug](https://code.visualstudio.com/api/working-with-extensions/publishing-extension) im Stammordner ausführen.

@@ -20,6 +20,7 @@ const paths = {
   mission: 'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M3 15l5-6 4 5 5-7 4 6',
   pulse: 'M2 12h5l3-9 4 18 3-9h5',
   circuit: 'M3 3h6v6H3zM15 15h6v6h-6zM9 6h7l2 2v7M6 9v7l2 2h7',
+  assist: 'M10 2Q10 12 2 12Q10 12 10 22Q10 12 18 12Q10 12 10 2M19 2V8M16 5H22',
   radar: 'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M3 12h18M12 3q-8 9 0 18 8-9 0-18',
   preflight: 'M4 11l5 5L20 5M4 21h16',
   theme: 'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 3v18m0-14 3-2m-3 7 6-6m-6 11 8-8m-6 11 6-6',
@@ -210,6 +211,7 @@ function tools(active) {
   const hints = {
     mission: 'Dienste & Ports', pulse: status(active?.check), preflight: 'Aufgaben wählen',
     circuit: active?.symbol ? active.symbol + '()' : 'Graph öffnen',
+    assist: active?.current && data.translationTasks ? data.translationTasks.missing + ' Lücken · ' + data.translationTasks.proposals + ' Vorschläge' : 'Übersetzungsaufgaben',
     radar: active?.radar ? active.radar + ' Hinweise' : 'Übersetzungen prüfen',
     theme: 'Farbdesign', motion: 'Lichtspuren', icons: 'Dateisymbole'
   }

@@ -61,18 +61,23 @@ const controls = [
   ['preflight', 'Preflight auswählen', 'zeile30.pulse.preflight', 'pulse'],
   ['circuit', 'Circuit', 'zeile30.circuit.sidebar', 'circuit'],
   ['radar', 'Language Radar', 'zeile30.radar.check', 'language-radar'],
+  ['assist', 'AI Assist', 'zeile30.radar.assist', 'language-radar'],
   ['theme', 'Farbdesign auswählen', 'workbench.action.selectTheme'],
   ['motion', 'Lichtspuren umschalten', 'zeile30.toggleMotion', 'theme'],
   ['icons', 'Dateisymbole auswählen', 'workbench.action.selectIconTheme'],
   ['problems', 'Probleme anzeigen', 'workbench.actions.view.problems']
 ]
 
-const projectTools = ['mission', 'pulse', 'preflight', 'circuit', 'radar']
+const projectTools = ['mission', 'pulse', 'preflight', 'circuit', 'radar', 'assist']
 
 function available(hasProject = Boolean(currentProject())) {
   return controls.filter(([id, , , extension]) => {
     if (!extension) return true
     if (!installed(extension)) return false
+    if (id === 'assist') {
+      const [major, minor] = installed(extension).packageJSON.version.split('.').map(Number)
+      if (!(major > 2 || major === 2 && minor >= 1)) return false
+    }
     if (id === 'motion') return workspace.getConfiguration('workbench').get('reduceMotion') !== 'on'
     return workspace.isTrusted && hasProject
   })
@@ -93,6 +98,7 @@ exports.activate = async context => {
   const keys = new Map()
   let panel, timer, observer
   let pending = {}
+  let translationTasks
 
   function describe(project) {
     if (!keys.has(project.path)) keys.set(project.path, keys.size + 1)
@@ -115,7 +121,7 @@ exports.activate = async context => {
     }
     const entries = recent()
     panel.webview.postMessage({
-      projects: entries.map(describe), icons, trusted: workspace.isTrusted,
+      projects: entries.map(describe), icons, trusted: workspace.isTrusted, translationTasks,
       actions: available(Boolean(current || entries.length)).map(([id, title]) => ({ id, title, project: projectTools.includes(id) }))
     })
   }
@@ -291,15 +297,25 @@ exports.activate = async context => {
     }
   }
 
+  async function tasks() {
+    if (!panel?.visible || !current || !available().some(([id]) => id === 'assist')) return
+    const result = await commands.executeCommand('zeile30.radar.summary')
+    if (result?.ai && panel?.visible) {
+      translationTasks = result.ai
+      render()
+    }
+  }
+
   async function open() {
     await flush()
     if (panel) return panel.reveal()
     panel = window.createWebviewPanel('zeile30.launchpad', 'Zeile 30 · Launchpad', ViewColumn.Active,
       { enableScripts: true, localResourceRoots: iconRoot ? [media, iconRoot] : [media] })
     panel.onDidDispose(() => { panel = undefined })
-    panel.onDidChangeViewState(render)
+    panel.onDidChangeViewState(() => { render(); tasks().catch(report) })
     panel.webview.onDidReceiveMessage(message => receive(message).catch(report))
     panel.webview.html = page(panel.webview, media)
+    tasks().catch(report)
   }
 
   context.subscriptions.push(

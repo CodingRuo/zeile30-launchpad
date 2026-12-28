@@ -1,5 +1,9 @@
 # Zeile 30 Launchpad
 
+## 2.1.0
+
+- Öffnet AI Assist und zeigt Lücken und offene Vorschläge im aktuellen Projekt.
+
 ## 2.0.0
 
 - Smart Resume mit Cursorposition, Git, Fehlern, Pulse und Projektnotiz.
